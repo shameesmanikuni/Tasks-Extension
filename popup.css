@@ -1,0 +1,178 @@
+:root {
+  --bg-color: #0f1115;
+  --card-bg: #1a1d24;
+  --border-color: #2b303b;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #ef4444;
+}
+
+html, body {
+  width: 350px !important;
+  min-width: 350px !important;
+  max-width: 350px !important;
+  height: 500px !important;
+  min-height: 500px !important;
+  max-height: 500px !important;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; 
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+}
+
+/* View System */
+.view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: var(--bg-color); 
+}
+.view.active { transform: translateX(0); opacity: 1; pointer-events: auto; }
+.view.hidden-left { transform: translateX(-30%); opacity: 0; pointer-events: none; }
+.view.hidden-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+.hidden { display: none !important; }
+
+/* Headers */
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.header-actions { display: flex; gap: 4px; }
+h2 { margin: 0; font-size: 18px; font-weight: 600; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Inputs & Buttons */
+input[type="text"], textarea {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+textarea { resize: none; }
+
+.title-edit-input { flex: 1; margin: 0 8px; padding: 6px 8px; font-size: 16px !important; font-weight: 600; text-align: center; }
+
+.input-card {
+  background-color: var(--card-bg);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button { cursor: pointer; border: none; border-radius: 8px; font-weight: 600; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+.primary-btn { background-color: var(--accent); color: white; padding: 10px 16px; }
+.primary-btn:hover { background-color: var(--accent-hover); }
+.secondary-btn { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 16px; }
+.secondary-btn:hover { background-color: var(--card-bg); }
+.danger-text { color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+.danger-text:hover { background-color: rgba(239, 68, 68, 0.1); }
+
+.icon-btn { background: transparent; color: var(--text-muted); font-size: 18px; padding: 4px 8px; z-index: 2; }
+.icon-btn:hover { color: var(--text-main); }
+.icon-btn.danger:hover { color: var(--danger); }
+
+/* FAB Buttons */
+.fab-btn {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+.fab-btn:hover { background-color: var(--border-color); }
+.bottom-center { display: flex; justify-content: center; padding-top: 12px; border-top: 1px solid var(--border-color); }
+
+/* Horizontal Home Screen Overlay */
+.home-bottom-overlay {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  pointer-events: none; 
+}
+.bottom-right-fab { pointer-events: auto; }
+
+#new-task-container {
+  pointer-events: auto;
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  background-color: var(--card-bg);
+  padding: 8px;
+  border-radius: 24px; /* Pill shape */
+  border: 1px solid var(--border-color);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  box-sizing: border-box;
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.25s ease;
+  transform-origin: right center;
+}
+#new-task-container input { flex: 1; background: transparent; border: none; padding-left: 12px; }
+#new-task-container input:focus { border: none; }
+#new-task-container .primary-btn { padding: 6px 12px; border-radius: 16px; }
+
+#new-task-container.collapsed {
+  transform: translateX(20px) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bottom-actions { display: flex; gap: 10px; margin-top: auto; }
+.bottom-actions button { flex: 1; }
+
+/* Scroll Containers */
+.scroll-container { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+.scroll-container::-webkit-scrollbar { width: 6px; }
+.scroll-container::-webkit-scrollbar-thumb { background-color: var(--border-color); border-radius: 4px; }
+.home-scroll { padding-bottom: 70px; } 
+
+/* Cards */
+.task-item { background-color: var(--card-bg); padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); cursor: pointer; font-weight: 500; transition: border-color 0.2s; }
+.task-item:hover { border-color: var(--accent); }
+
+.link-card { background-color: var(--card-bg); padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); cursor: pointer; transition: border-color 0.2s; }
+.link-card:hover { border-color: var(--text-muted); }
+.link-url { display: block; color: var(--accent); text-decoration: none; font-size: 14px; margin-bottom: 6px; word-break: break-all; }
+.link-url:hover { text-decoration: underline; }
+.link-note { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.4; border-top: 1px solid var(--border-color); padding-top: 6px; pointer-events: none; }
+
+/* Drag and Drop states */
+.dragging {
+  opacity: 0.5;
+  transform: scale(0.98);
+}
+
+.drag-over {
+  border-color: var(--accent) !important;
+  border-style: dashed !important;
+  background-color: rgba(59, 130, 246, 0.1);
+}

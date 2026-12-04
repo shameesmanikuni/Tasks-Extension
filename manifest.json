@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Tasks",
+  "version": "1.1",
+  "description": "A modern local vault for tasks and webpage links.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "My Tasks"
+  },
+  "permissions": [
+    "storage"
+  ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  
+  <!-- 1. HOME VIEW -->
+  <div id="home-view" class="view active">
+    <div class="header">
+      <h2>My Tasks</h2>
+    </div>
+    
+    <div id="task-list" class="scroll-container home-scroll"></div>
+    
+    <!-- Floating Action Area (Now Horizontal) -->
+    <div class="home-bottom-overlay">
+      <div id="new-task-container" class="collapsed">
+        <input type="text" id="new-task-title" placeholder="New task name...">
+        <button id="add-task-btn" class="primary-btn">Add</button>
+      </div>
+      <button id="show-new-task-btn" class="fab-btn bottom-right-fab" title="Create Task">+</button>
+    </div>
+  </div>
+
+  <!-- 2. TASK DETAIL VIEW -->
+  <div id="detail-view" class="view hidden-right">
+    <div class="header">
+      <button id="back-to-home-btn" class="icon-btn">←</button>
+      
+      <h2 id="task-title-display">Task Name</h2>
+      <input type="text" id="task-title-input" class="hidden title-edit-input" />
+      
+      <div class="header-actions">
+        <button id="edit-task-btn" class="icon-btn" title="Edit Task Name">✎</button>
+        <button id="delete-task-btn" class="icon-btn danger" title="Delete Task">🗑</button>
+      </div>
+    </div>
+    
+    <div id="link-list" class="scroll-container"></div>
+    
+    <div class="bottom-center">
+      <button id="add-new-link-btn" class="fab-btn" title="Add Item">+</button>
+    </div>
+  </div>
+
+  <!-- 3. LINK / NOTE EDIT VIEW -->
+  <div id="link-edit-view" class="view hidden-right">
+    <div class="header">
+      <button id="back-to-detail-btn" class="icon-btn">←</button>
+      <h2 id="link-view-title">Edit Item</h2>
+    </div>
+    
+    <div class="input-card" style="margin-top: 0;">
+      <input type="text" id="edit-url" placeholder="Paste link URL...">
+      <textarea id="edit-note" placeholder="Add a note or text..." rows="4"></textarea>
+    </div>
+    
+    <div class="bottom-actions">
+      <button id="delete-link-btn" class="secondary-btn danger-text">Delete</button>
+      <button id="save-link-btn" class="primary-btn">Save</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
