@@ -149,17 +149,31 @@ document.addEventListener('DOMContentLoaded', () => {
         a.href = finalUrl;
         a.textContent = itemObj.url;
         
-        // Left-click: Open tab and close extension popup
+        // Left-click: Same tab + close popup | Ctrl/Cmd+Click: New background tab + keep popup open
         a.onclick = (e) => {
           e.preventDefault();
-          e.stopPropagation(); 
-          chrome.tabs.create({ url: finalUrl, active: true });
-          window.close();
+          e.stopPropagation();
+
+          if (e.ctrlKey || e.metaKey) {
+            chrome.tabs.create({ url: finalUrl, active: false });
+          } else {
+            chrome.tabs.update({ url: finalUrl }, () => {
+              window.close();
+            });
+          }
         };
 
-        // Middle-click: Open tab in background, keep extension popup open
+        // Prevent middle-click autoscroll icon on Windows/Linux
+        a.onmousedown = (e) => {
+          if (e.button === 1) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        };
+
+        // Middle-click: New background tab + keep popup open
         a.onauxclick = (e) => {
-          if (e.button === 1) { 
+          if (e.button === 1) {
             e.preventDefault();
             e.stopPropagation();
             chrome.tabs.create({ url: finalUrl, active: false });
